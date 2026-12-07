@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+
+
+
+
+<html class="theme-next gemini" lang="zh-Hans">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="theme-color" content="#222">
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
+
+
+
+
+  
+  
+  
+  
+
+  
+    
+    
+  
+
+  
+    
+      
+    
+
+    
+  
+
+  
+
+  
+    
+      
+    
+
+    
+  
+
+  
+    
+      
+    
+
+    
+  
+
+  
+    
+    
+    <link href="//fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic|Roboto Slab:300,300italic,400,400italic,700,700italic|Lobster Two:300,300italic,400,400italic,700,700italic|PT Mono:300,300italic,400,400italic,700,700italic&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+  
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=5.1.4" rel="stylesheet" type="text/css" />
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=5.1.4">
+
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png?v=5.1.4">
+
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png?v=5.1.4">
+
+
+  <link rel="mask-icon" href="/images/logo.svg?v=5.1.4" color="#222">
+
+
+
+
+
+  <meta name="keywords" content="随笔," />
+
+
+
+
+
+
+
+
+
+
+<meta name="description" content="最近做了一个复杂系统安全边界推演沙盘。 沙盘中设置了两个场景：一个是自动驾驶车辆在施工占道情况下进行并道，另一个是 7-DOF 机械臂在人员靠近时执行让行动作。通过调整场景中的不同变量，可以观察外部环境、动作响应延迟以及系统自身状态发生变化时，安全余量会受到怎样的影响。">
+<meta name="keywords" content="随笔">
+<meta property="og:type" content="article">
+<meta property="og:title" content="离危险远一点，离安全近一点">
+<meta property="og:url" content="http://sheepwxy.github.io/离危险远一点离安全近一点.html">
+<meta property="og:site_name" content="南浔遇雨">
+<meta property="og:description" content="最近做了一个复杂系统安全边界推演沙盘。 沙盘中设置了两个场景：一个是自动驾驶车辆在施工占道情况下进行并道，另一个是 7-DOF 机械臂在人员靠近时执行让行动作。通过调整场景中的不同变量，可以观察外部环境、动作响应延迟以及系统自身状态发生变化时，安全余量会受到怎样的影响。">
+<meta property="og:locale" content="zh-Hans">
+<meta property="og:updated_time" content="2019-04-28T09:07:51.030Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="离危险远一点，离安全近一点">
+<meta name="twitter:description" content="RunningMan对于我有特别的意义，它带给了我太多正面的东西。">
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '/',
+    scheme: 'Gemini',
+    version: '5.1.4',
+    sidebar: {"position":"right","display":"post","offset":24,"b2t":false,"scrollpercent":true,"onmobile":false},
+    fancybox: true,
+    tabs: true,
+    motion: {"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
+    duoshuo: {
+      userId: '0',
+      author: '博主'
+    },
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+
+  <link rel="canonical" href="http://sheepwxy.github.io/离危险远一点离安全近一点.html"/>
+
+
+
+
+
+  <title>离危险远一点，离安全近一点 | 南浔遇雨</title>
+  
+
+
+
+
+
+
+
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-right page-post-detail">
+    <div class="headband"></div>
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/"  class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">南浔遇雨</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+      
+        <h1 class="site-subtitle" itemprop="description">博观而约取 厚积而薄发</h1>
+      
+  </div>
+
+  <div class="site-nav-toggle">
+    <button>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+<nav class="site-nav">
+  
+
+  
+    <ul id="menu" class="menu">
+      
+        
+        <li class="menu-item menu-item-home">
+          <a href="/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
+            
+            首页
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />
+            
+            标签
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
+            
+            归档
+          </a>
+        </li>
+      
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/" rel="section">
+            
+              <i class="menu-item-icon fa fa-fw fa-envelope"></i> <br />
+            
+            关于
+          </a>
+        </li>
+      
+
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
+            
+            搜索
+          </a>
+        </li>
+      
+    </ul>
+  
+
+  
+    <div class="site-search">
+      
+  <div class="popup search-popup local-search-popup">
+  <div class="local-search-header clearfix">
+    <span class="search-icon">
+      <i class="fa fa-search"></i>
+    </span>
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+    <div class="local-search-input-wrapper">
+      <input autocomplete="off"
+             placeholder="搜索..." spellcheck="false"
+             type="text" id="local-search-input">
+    </div>
+  </div>
+  <div id="local-search-result"></div>
+</div>
+
+
+
+    </div>
+  
+</nav>
+
+
+
+ </div>
+    </header>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="http://sheepwxy.github.io/离危险远一点离安全近一点.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="鲨鱼观海">
+      <meta itemprop="description" content="生活随笔 高效学习 自动驾驶 数据分析 交叉领域 读书笔记 Coder&Engineer">
+      <meta itemprop="image" content="/images/avatar.jpg">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="南浔遇雨">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h2 class="post-title" itemprop="name headline">离危险远一点，离安全近一点</h2>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">写于</span>
+              
+              <time title="创建于" itemprop="dateCreated datePublished" datetime="2026-12-07T23:00:00+08:00">
+                2026-12-07
+              </time>
+            
+
+            
+
+            
+          </span>
+
+          
+
+          
+            
+          
+
+          
+          
+
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      <p>最近做了一个复杂系统安全边界推演沙盘。</p>
+<p>沙盘中设置了两个场景：一个是自动驾驶车辆在施工占道情况下进行并道，另一个是 7-DOF 机械臂在人员靠近时执行让行动作。通过调整场景中的不同变量，可以观察外部环境、动作响应延迟以及系统自身状态发生变化时，安全余量会受到怎样的影响。</p>
+<div style="margin:1.5em 0;">
+<iframe src="https://sheepwxy.github.io/safety-sandbox/sandbox/" style="width:100%;height:860px;border:1px solid #e5e5e5;border-radius:4px;" loading="lazy" title="复杂系统安全边界推演沙盘"></iframe>
+<p style="text-align:center;font-size:0.9em;color:#999;">上方便是文中提到的交互推演沙盘，可直接拖动滑杆观察安全余量变化。<a href="https://sheepwxy.github.io/safety-sandbox/sandbox/" target="_blank" rel="noopener">在新标签页全屏打开 &raquo;</a></p>
+</div>
+<p>以自动驾驶场景为例，可以调整旁车逼近与施工占道程度、车辆动作响应延迟，以及路面打滑或侧滑晃动等因素。随着这些变量发生变化，车辆的运动状态和安全净距也会随之改变。页面同时展示了安全余量变化曲线，并提供无干扰情况下的基准状态，便于观察不同条件下的变化。</p>
+<p>制作这个沙盘，最初是希望通过一种更直观的方式，把影响系统安全的因素呈现出来。但在反复调整变量、观察曲线变化的过程中，一个值得关注的问题逐渐显现出来：</p>
+<p><strong>一个系统的安全性，究竟应该如何衡量？</strong></p>
+<p>在很多情况下，分析问题时习惯于从单一因素出发。车辆响应慢了，可能会影响并道安全；路面出现打滑，会增加车辆控制难度；旁车距离过近，则会压缩可用空间。这些因素单独出现时，系统可能仍然能够正常工作，也可能有足够的能力消化这些变化。</p>
+<p>但当它们在同一个时间窗口内同时出现时，情况就不一样了。原本可以被系统吸收的小偏差开始相互叠加，安全余量逐渐收窄，系统也可能从一个相对稳定的状态，逐步接近危险边界。</p>
+<p>安全并不是一个固定的状态，而是系统在不断变化的环境中，持续应对扰动、维持稳定的能力。我们经常用一些指标来衡量系统是否安全，例如安全距离、响应时间、制动距离、系统冗余等。这些指标当然重要，但它们往往描述的是系统在特定条件下的状态。真实环境并不会始终保持不变，外部环境、传感器状态、执行机构、软件逻辑以及系统响应时间，都可能发生波动。一个在正常条件下表现良好的系统，并不意味着它在所有条件下都能维持同样的安全水平。</p>
+<p>系统与危险之间的距离，也不是一个永远不变的数值。随着外部条件和内部状态发生变化，原本充足的安全余量可能逐渐被消耗。真正值得关注的，不只是系统在理想条件下能否正常运行，还包括它在偏离预期时，是否仍然有足够的调整空间。</p>
+<p>而这种规律，并不只存在于技术系统中。</p>
+<p>一家复杂的公司，同样可以看作一个由多个部分共同构成、彼此依赖的系统。不同部门承担不同职责，人员、流程、资源、技术和管理机制共同影响着公司的运转。一个部门的工作结果，往往会成为另一个部门的输入；一个决策的影响，也可能沿着组织链条传递到多个环节。</p>
+<p>在这样的组织中，单个部门运行良好，并不必然意味着整个公司运行良好。研发部门完成了功能开发，但测试资源没有及时跟上；项目团队按期完成了交付，但前期风险没有充分暴露；各部门都在努力完成自己的指标，却因为目标和信息不一致，导致整体协作效率下降。这些问题未必来自某个人或某个部门的明显失误，而可能是多个环节之间的偏差逐渐积累的结果。</p>
+<p>技术系统中的数据延迟、状态不一致和异常传递，在组织运行中也能找到相似的现象：信息传递不及时，决策与执行脱节，局部目标与整体目标不一致，问题在不同部门之间流转，却始终没有得到完整处理。每个环节看起来都在运转，但环节之间的衔接可能已经出现了问题。</p>
+<p>因此，无论是一个自动驾驶系统，还是一家规模庞大的公司，都不能只通过局部表现来判断整体状态。真正影响整体稳定性的，往往还包括各个部分之间的关系，以及它们在压力和变化下能否保持有效协作。</p>
+<h2 id="sec-1">从单一故障到多因素叠加</h2>
+<p>复杂系统中的很多问题，并不是由某一个特别严重的故障直接引起的，而是多个看似普通的偏差在特定条件下共同作用的结果。</p>
+<p>回看一些实际工程问题，很容易在事后找到一个看起来明确的原因：某个传感器数据异常、某个模块响应超时、某个状态切换没有按照预期完成。但如果继续追问，往往会发现，真正导致问题的并不只是其中某一个因素。</p>
+<p>例如，上游数据出现轻微抖动，本身可能不会造成明显影响；某个模块偶尔增加几十毫秒的响应时间，也可能仍在系统容忍范围内；异常情况下的重试机制，单独看也可能是合理的设计。但当上游数据抖动、模块响应延迟和重试机制同时发生作用时，原本局部的小问题就可能沿着系统链路传递，甚至被逐步放大。</p>
+<p>这类问题最棘手的地方在于，每个环节单独检查时都可能符合预期，真正的问题却出现在它们之间的相互作用上。单独看某个模块，它可能没有明显缺陷；单独看某次数据变化，也可能属于正常波动。但多个因素在时间和状态上发生重合，就可能让整个系统进入一个此前没有充分考虑过的状态。</p>
+<p>在公司内部，类似的情况也并不少见。</p>
+<p>例如，项目进度持续压缩，研发团队为了按期交付减少了一部分测试时间；测试团队由于资源有限，只能优先覆盖主要功能；项目管理为了保证节点，倾向于先解决能够直接影响交付的问题；而一些跨部门的风险，因为短期内没有造成明显影响，逐渐被放到了次要位置。</p>
+<p>这些选择单独来看，可能都有各自的现实理由。研发需要完成任务，测试需要管理资源，项目需要保证进度，管理者也需要在有限条件下做出取舍。但当这些选择长期叠加，组织可能逐渐形成一种运行状态：大家都在努力完成自己的工作，却没有足够的时间和空间关注整体风险。</p>
+<p>更值得注意的是，局部目标有时会掩盖整体问题。部门指标完成了，不代表最终交付质量一定达标；单个项目按时上线，也不代表技术债务和维护成本没有增加；短期效率提高了，也不代表组织的长期协作能力得到了改善。</p>
+<p>如果只从局部结果评价工作，就容易忽略那些没有直接体现在指标中的问题。甚至有时，一个部门为了完成自己的目标所做的优化，可能会把额外的成本和风险转移给其他部门，最终损害整体效率。</p>
+<p>复杂系统中一个很重要的特点是：局部最优不一定带来整体最优。每个模块都按照自己的目标运行，并不意味着整个系统就能达到最好的状态；每个部门都完成自己的任务，也不意味着公司就具备良好的整体运行能力。</p>
+<p>事后分析问题时，很容易沿着结果寻找原因，最终把问题归结为某个模块、某段代码、某个岗位或某个部门。但如果只停留在这个层面，可能只是修复了问题暴露出来的那个位置，并没有真正理解风险是如何形成的。类似的条件组合如果再次出现，系统或组织仍然可能面临相同的问题。</p>
+<p>因此，分析复杂系统的风险，不能只停留在寻找单一故障点，还需要关注不同因素之间的关联，以及它们在什么条件下可能同时出现。对于技术系统，需要理解模块之间的数据、状态和响应关系；对于组织，需要理解部门之间的职责边界、信息流转、资源依赖和决策机制。</p>
+<h2 id="sec-2">把这种认识带回工程实践和日常工作</h2>
+<p>理解了风险可能来自多个因素的叠加，就会发现，无论设计一个技术系统，还是建设和管理一家复杂的公司，都不能只围绕理想条件展开。</p>
+<p>设计一个系统时，我们当然希望每个模块都能够按照预期运行，但实际情况是，数据会有抖动，通信会有延迟，硬件会有差异，环境也可能超出最初的假设。这些不确定性很难完全消除。工程上更现实的做法，是识别它们可能带来的影响，并在系统设计中留出足够的余量。</p>
+<p>例如，对于上游数据抖动，需要考虑滤波、状态判断以及异常数据处理，避免局部波动直接影响下游决策；对于通信超时和响应延迟，需要考虑超时策略、重试机制以及重试可能带来的额外负载，避免异常处理本身进一步放大问题；对于模块异常，需要设计合理的降级和回退机制，明确系统在不同能力状态下应该如何运行，而不是默认所有模块始终可用；对于关键功能，还需要考虑冗余设计和失效隔离，避免单点异常直接影响整个系统。</p>
+<p>对于一家公司来说，也需要为不确定性留出空间。</p>
+<p>组织需要清晰的职责分工，但也不能让职责边界成为问题传递的终点；需要合理的流程和管理机制，但也不能让流程变成部门之间相互推诿的理由；需要考核和目标管理，但也应该避免单一指标驱动局部行为，导致整体目标被忽视。</p>
+<p>尤其是在跨部门协作中，信息是否能够及时传递，问题是否有人持续跟进，风险是否能够在早期被提出，往往比某个环节单独提高一点效率更加重要。一个问题如果只在某个部门内部被看到，却无法传递到真正能够解决它的环节，那么组织就很难及时消化风险。</p>
+<p>一个健康的组织，不应该要求每个环节永远不出问题，而应该具备发现问题、传递问题、协调资源和解决问题的能力。当某个部门遇到困难时，其他环节是否能够及时感知并提供支持；当局部目标与整体目标发生冲突时，是否有机制进行协调；当一线人员发现风险时，是否有渠道让问题真正进入决策过程。这些因素共同决定了组织面对变化时的韧性。</p>
+<p>当然，无论是技术系统还是组织管理，都不可能完全避免取舍。工程设计需要在性能、成本、资源和安全之间做出权衡；公司运营也需要在进度、投入、效率和长期发展之间寻找平衡。真正重要的是，是否清楚每一次取舍带来的影响，是否知道哪些风险可以接受，哪些底线不能轻易突破。</p>
+<p>这种认识也会影响日常的问题排查和工作方式。</p>
+<p>在工程开发中，经常会遇到一些偶发问题。它们可能只在特定环境下出现，也可能需要多个条件同时满足才能触发。经过几次测试没有复现，就容易被归类为偶发问题；如果暂时没有造成明显影响，也可能被放到后续处理。</p>
+<p>但难以复现并不意味着问题不重要。有些问题恰恰是因为触发条件比较苛刻，才没有在常规测试中暴露出来。它可能与特定的时间顺序、系统状态、数据组合或外部环境有关。如果只检查最后出现异常的模块，很可能无法找到真正的触发条件。</p>
+<p>因此，遇到这类问题时，除了检查直接报错的模块，还应该尽可能保留和分析问题发生时的上下文。例如，异常发生前后的系统状态和关键变量，不同模块之间的数据时间戳和响应顺序，当时的环境条件，以及问题出现前是否发生过状态切换、超时或重试。这些信息有助于还原问题发生时的真实条件，而不是只围绕最后出现异常的那个环节进行排查。</p>
+<p>在组织协作中，同样需要认真对待那些暂时没有明显结果的问题。一个反复出现的沟通障碍、一项长期没有明确负责人的任务、一个在多个项目中持续暴露的流程缺陷，可能不会立刻造成严重后果，却会不断消耗团队的时间和协作成本。如果每次都通过临时协调解决，而不去追问背后的机制是否存在问题，那么类似的情况就会反复出现。</p>
+<p>这也是为什么不能轻易放过那些看似不严重、暂时也没有造成直接损失的问题。它们可能是更大问题出现之前的信号。及时发现并处理这些信号，往往比等到问题扩大之后再投入更多资源补救更加有效。</p>
+<p>而且，这种对安全边界和整体稳定性的关注，不应该只发生在问题已经暴露之后。测试阶段是否覆盖了足够多的边界条件，设计阶段是否考虑了异常情况下的状态转换，交付之前是否认真检查了降级和回退路径；在公司运营中，是否建立了有效的信息反馈机制，是否能够及时识别跨部门风险，是否为长期能力建设保留必要资源。这些工作看起来不一定直接带来短期收益，却会影响系统和组织面对意外情况时的表现。</p>
+<p>还有一些风险，并不完全来自技术方案或管理制度本身，而是在日常工作中逐渐积累起来的。</p>
+<p>为了赶进度，减少了一些边界条件测试；为了降低开发成本，异常分支只做了最基本的处理；为了尽快完成交付，对某些暂时无法复现的问题选择先放一放；跨团队协作时，接口变化和风险信息没有及时同步。在组织层面，也可能因为短期指标压力而忽略长期建设，因为部门目标不同而缺少主动协作，因为担心影响进度而不愿意暴露问题。</p>
+<p>这些决定单独看，似乎都有现实原因，也不一定马上造成问题。但如果类似的妥协不断发生，技术系统的安全余量和组织的协作能力都可能在不知不觉中被消耗。</p>
+<p>安全不是某个阶段完成的一项任务，组织的稳定也不是依靠某一套制度就能一劳永逸地实现。它们都需要在日常运行中持续维护，需要不同环节共同承担责任，也需要每个人在自己的工作范围内保持对整体的关注。</p>
+<p>通过这个推演沙盘，可以更直观地看到：系统的安全边界并不是一个永远不变的数值。随着外部环境、系统状态和响应能力发生变化，原本充足的安全余量也可能逐渐收窄。把这种认识放到公司运行中，也能看到相似的规律：组织的稳定并不只取决于每个部门是否完成了自己的任务，还取决于部门之间能否有效协作，问题能否及时暴露，局部决策是否考虑整体影响，以及组织能否在变化和压力下进行调整。</p>
+<p>无论是技术系统还是复杂组织，都无法提前预测所有可能出现的情况，也无法保证每个环节永远不出问题。但可以通过更充分的边界分析、更合理的系统设计、更有效的协作机制、更及时的问题反馈，以及更审慎的日常决策，尽可能减少系统和组织暴露在危险条件下的机会。</p>
+<p>这并不意味着要追求一个不存在风险的完美系统，也不意味着要建立一个没有任何问题的组织，而是在每一次设计、协作和决策中，尽量减少不必要的风险，保留应对意外的空间。</p>
+<p>有些安全措施短期内看不到明显收益，有些测试可能不会直接带来功能上的提升，有些流程优化也未必能立即体现为业绩增长。但它们的价值，往往体现在那些没有发生的故障、没有扩大的问题，以及组织在面对变化时依然能够保持的稳定之中。</p>
+<p><strong>离危险远一点，离安全近一点。</strong></p>
+<p>这句话听起来简单，但落实到工程实践和日常工作中，意味着每一次设计时多考虑一种异常情况，每一次调试时不轻易忽略一个偶发问题，每一次交付前认真检查那些容易被省略的边界条件；也意味着在团队协作中及时传递风险，在部门之间主动补位，在进度和质量发生冲突时，知道哪些事情不能轻易妥协。</p>
+<p>安全和稳定未必来自某一个特别重大的技术突破，也未必来自某一项宏大的管理制度。更多时候，它们来自许多日常选择的累积，来自每个环节对自身责任的认真对待，也来自整个系统对局部问题的及时感知和有效响应。</p>
+<p>而能做的，就是尽可能让这些选择，持续朝着更安全、更稳定的方向前进。</p>
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/自动驾驶/" rel="tag"># 自动驾驶</a>
+          
+        </div>
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+
+    <div class="post-spread">
+      
+    </div>
+  </div>
+
+
+          </div>
+          
+
+
+          
+
+  
+
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+
+      <section class="site-overview-wrap sidebar-panel sidebar-panel-active">
+        <div class="site-overview">
+          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+            
+              <img class="site-author-image" itemprop="image"
+                src="/images/avatar.jpg"
+                alt="鲨鱼观海" />
+            
+              <p class="site-author-name" itemprop="name">鲨鱼观海</p>
+              <p class="site-description motion-element" itemprop="description">生活随笔 高效学习 自动驾驶 数据分析 交叉领域 读书笔记 Coder&Engineer</p>
+          </div>
+
+          <nav class="site-state motion-element">
+
+            
+              <div class="site-state-item site-state-posts">
+              
+                <a href="/archives/">
+              
+                  <span class="site-state-item-count">166</span>
+                  <span class="site-state-item-name">日志</span>
+                </a>
+              </div>
+            
+
+            
+
+            
+              
+              
+              <div class="site-state-item site-state-tags">
+                <a href="/tags/index.html">
+                  <span class="site-state-item-count">21</span>
+                  <span class="site-state-item-name">标签</span>
+                </a>
+              </div>
+            
+
+          </nav>
+
+          
+
+          
+
+          
+          
+
+          
+          
+
+          
+
+        </div>
+      </section>
+
+      
+
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright">&copy; <span itemprop="copyrightYear">2020</span>
+  <span class="with-love">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">鲨鱼观海</span>
+
+  
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-area-chart"></i>
+    </span>
+    
+      <span class="post-meta-item-text">Site words total count&#58;</span>
+    
+    <span title="Site words total count">281.9k </span>
+  
+</div>
+
+
+  <div class="powered-by">由 <a class="theme-link" target="_blank" href="https://hexo.io">Hexo</a> 强力驱动</div>
+
+
+
+
+  <span class="post-meta-divider">|</span>
+
+
+
+  <div class="theme-info">
+  <span> <a href="http://www.beian.miit.gov.cn/" style="font-weight: bold">豫ICP备19024762号</a></span>
+  </div>
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+      <div class="back-to-top">
+        <i class="fa fa-arrow-up"></i>
+        
+          <span id="scrollpercent"><span>0</span>%</span>
+        
+      </div>
+    
+
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
+  
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=5.1.4"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=5.1.4"></script>
+
+
+
+  
+  
+
+
+  <script type="text/javascript" src="/js/src/affix.js?v=5.1.4"></script>
+
+  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=5.1.4"></script>
+
+
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=5.1.4"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=5.1.4"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.4"></script>
+
+
+
+  
+
+
+  
+
+
+
+
+	
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  <script type="text/javascript">
+    // Popup Window;
+    var isfetched = false;
+    var isXml = true;
+    // Search DB path;
+    var search_path = "search.xml";
+    if (search_path.length === 0) {
+      search_path = "search.xml";
+    } else if (/json$/i.test(search_path)) {
+      isXml = false;
+    }
+    var path = "/" + search_path;
+    // monitor main search box;
+
+    var onPopupClose = function (e) {
+      $('.popup').hide();
+      $('#local-search-input').val('');
+      $('.search-result-list').remove();
+      $('#no-result').remove();
+      $(".local-search-pop-overlay").remove();
+      $('body').css('overflow', '');
+    }
+
+    function proceedsearch() {
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
+        .css('overflow', 'hidden');
+      $('.search-popup-overlay').click(onPopupClose);
+      $('.popup').toggle();
+      var $localSearchInput = $('#local-search-input');
+      $localSearchInput.attr("autocapitalize", "none");
+      $localSearchInput.attr("autocorrect", "off");
+      $localSearchInput.focus();
+    }
+
+    // search function;
+    var searchFunc = function(path, search_id, content_id) {
+      'use strict';
+
+      // start loading animation
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
+          '<div id="search-loading-icon">' +
+          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
+          '</div>' +
+          '</div>')
+        .css('overflow', 'hidden');
+      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
+
+      $.ajax({
+        url: path,
+        dataType: isXml ? "xml" : "json",
+        async: true,
+        success: function(res) {
+          // get the contents from search data
+          isfetched = true;
+          $('.popup').detach().appendTo('.header-inner');
+          var datas = isXml ? $("entry", res).map(function() {
+            return {
+              title: $("title", this).text(),
+              content: $("content",this).text(),
+              url: $("url" , this).text()
+            };
+          }).get() : res;
+          var input = document.getElementById(search_id);
+          var resultContent = document.getElementById(content_id);
+          var inputEventFunction = function() {
+            var searchText = input.value.trim().toLowerCase();
+            var keywords = searchText.split(/[\s\-]+/);
+            if (keywords.length > 1) {
+              keywords.push(searchText);
+            }
+            var resultItems = [];
+            if (searchText.length > 0) {
+              // perform local searching
+              datas.forEach(function(data) {
+                var isMatch = false;
+                var hitCount = 0;
+                var searchTextCount = 0;
+                var title = data.title.trim();
+                var titleInLowerCase = title.toLowerCase();
+                var content = data.content.trim().replace(/<[^>]+>/g,"");
+                var contentInLowerCase = content.toLowerCase();
+                var articleUrl = decodeURIComponent(data.url);
+                var indexOfTitle = [];
+                var indexOfContent = [];
+                // only match articles with not empty titles
+                if(title != '') {
+                  keywords.forEach(function(keyword) {
+                    function getIndexByWord(word, text, caseSensitive) {
+                      var wordLen = word.length;
+                      if (wordLen === 0) {
+                        return [];
+                      }
+                      var startPosition = 0, position = [], index = [];
+                      if (!caseSensitive) {
+                        text = text.toLowerCase();
+                        word = word.toLowerCase();
+                      }
+                      while ((position = text.indexOf(word, startPosition)) > -1) {
+                        index.push({position: position, word: word});
+                        startPosition = position + wordLen;
+                      }
+                      return index;
+                    }
+
+                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
+                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
+                  });
+                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
+                    isMatch = true;
+                    hitCount = indexOfTitle.length + indexOfContent.length;
+                  }
+                }
+
+                // show search results
+
+                if (isMatch) {
+                  // sort index by position of keyword
+
+                  [indexOfTitle, indexOfContent].forEach(function (index) {
+                    index.sort(function (itemLeft, itemRight) {
+                      if (itemRight.position !== itemLeft.position) {
+                        return itemRight.position - itemLeft.position;
+                      } else {
+                        return itemLeft.word.length - itemRight.word.length;
+                      }
+                    });
+                  });
+
+                  // merge hits into slices
+
+                  function mergeIntoSlice(text, start, end, index) {
+                    var item = index[index.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    var hits = [];
+                    var searchTextCountInSlice = 0;
+                    while (position + word.length <= end && index.length != 0) {
+                      if (word === searchText) {
+                        searchTextCountInSlice++;
+                      }
+                      hits.push({position: position, length: word.length});
+                      var wordEnd = position + word.length;
+
+                      // move to next position of hit
+
+                      index.pop();
+                      while (index.length != 0) {
+                        item = index[index.length - 1];
+                        position = item.position;
+                        word = item.word;
+                        if (wordEnd > position) {
+                          index.pop();
+                        } else {
+                          break;
+                        }
+                      }
+                    }
+                    searchTextCount += searchTextCountInSlice;
+                    return {
+                      hits: hits,
+                      start: start,
+                      end: end,
+                      searchTextCount: searchTextCountInSlice
+                    };
+                  }
+
+                  var slicesOfTitle = [];
+                  if (indexOfTitle.length != 0) {
+                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
+                  }
+
+                  var slicesOfContent = [];
+                  while (indexOfContent.length != 0) {
+                    var item = indexOfContent[indexOfContent.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    // cut out 100 characters
+                    var start = position - 20;
+                    var end = position + 80;
+                    if(start < 0){
+                      start = 0;
+                    }
+                    if (end < position + word.length) {
+                      end = position + word.length;
+                    }
+                    if(end > content.length){
+                      end = content.length;
+                    }
+                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
+                  }
+
+                  // sort slices in content by search text's count and hits' count
+
+                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
+                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
+                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
+                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
+                      return sliceRight.hits.length - sliceLeft.hits.length;
+                    } else {
+                      return sliceLeft.start - sliceRight.start;
+                    }
+                  });
+
+                  // select top N slices in content
+
+                  var upperBound = parseInt('1');
+                  if (upperBound >= 0) {
+                    slicesOfContent = slicesOfContent.slice(0, upperBound);
+                  }
+
+                  // highlight title and content
+
+                  function highlightKeyword(text, slice) {
+                    var result = '';
+                    var prevEnd = slice.start;
+                    slice.hits.forEach(function (hit) {
+                      result += text.substring(prevEnd, hit.position);
+                      var end = hit.position + hit.length;
+                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
+                      prevEnd = end;
+                    });
+                    result += text.substring(prevEnd, slice.end);
+                    return result;
+                  }
+
+                  var resultItem = '';
+
+                  if (slicesOfTitle.length != 0) {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
+                  } else {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
+                  }
+
+                  slicesOfContent.forEach(function (slice) {
+                    resultItem += "<a href='" + articleUrl + "'>" +
+                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
+                      "...</p>" + "</a>";
+                  });
+
+                  resultItem += "</li>";
+                  resultItems.push({
+                    item: resultItem,
+                    searchTextCount: searchTextCount,
+                    hitCount: hitCount,
+                    id: resultItems.length
+                  });
+                }
+              })
+            };
+            if (keywords.length === 1 && keywords[0] === "") {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
+            } else if (resultItems.length === 0) {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
+            } else {
+              resultItems.sort(function (resultLeft, resultRight) {
+                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
+                  return resultRight.searchTextCount - resultLeft.searchTextCount;
+                } else if (resultLeft.hitCount !== resultRight.hitCount) {
+                  return resultRight.hitCount - resultLeft.hitCount;
+                } else {
+                  return resultRight.id - resultLeft.id;
+                }
+              });
+              var searchResultList = '<ul class=\"search-result-list\">';
+              resultItems.forEach(function (result) {
+                searchResultList += result.item;
+              })
+              searchResultList += "</ul>";
+              resultContent.innerHTML = searchResultList;
+            }
+          }
+
+          if ('auto' === 'auto') {
+            input.addEventListener('input', inputEventFunction);
+          } else {
+            $('.search-icon').click(inputEventFunction);
+            input.addEventListener('keypress', function (event) {
+              if (event.keyCode === 13) {
+                inputEventFunction();
+              }
+            });
+          }
+
+          // remove loading animation
+          $(".local-search-pop-overlay").remove();
+          $('body').css('overflow', '');
+
+          proceedsearch();
+        }
+      });
+    }
+
+    // handle and trigger popup window;
+    $('.popup-trigger').click(function(e) {
+      e.stopPropagation();
+      if (isfetched === false) {
+        searchFunc(path, 'local-search-input', 'local-search-result');
+      } else {
+        proceedsearch();
+      };
+    });
+
+    $('.popup-btn-close').click(onPopupClose);
+    $('.popup').click(function(e){
+      e.stopPropagation();
+    });
+    $(document).on('keyup', function (event) {
+      var shouldDismissSearchPopup = event.which === 27 &&
+        $('.search-popup').is(':visible');
+      if (shouldDismissSearchPopup) {
+        onPopupClose();
+      }
+    });
+  </script>
+
+
+
+
+
+  
+
+  
+
+  
+<script>
+(function(){
+    var bp = document.createElement('script');
+    var curProtocol = window.location.protocol.split(':')[0];
+    if (curProtocol === 'https') {
+        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+    }
+    else {
+        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+    }
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+  
+  
+
+  
+  
+
+
+  
+
+  
+
+</body>
+</html>
